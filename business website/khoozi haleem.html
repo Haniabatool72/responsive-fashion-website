@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koozi Haleem — Slow-Fired Lahori Haleem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#140d0a;
+    --clay-dark:#241611;
+    --clay-mid:#8a4326;
+    --clay-light:#c97a45;
+    --maroon:#6e1423;
+    --mustard:#e3a73b;
+    --mustard-soft:#f0c877;
+    --cream:#f5ead9;
+    --cream-dim:#d9c6a8;
+    --line: rgba(245,234,217,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--char);
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    color:var(--cream);
+  }
+  .eyebrow{
+    font-family:'Kalam', cursive;
+    font-size:1.05rem;
+    color:var(--mustard);
+    display:inline-block;
+    margin-bottom:0.6rem;
+    transform:rotate(-1.5deg);
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
+
+  /* texture overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(227,167,59,0.05), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(110,20,35,0.10), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,13,10,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1160px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:1.5rem;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .pot{width:26px; height:26px;}
+  .navlinks{display:flex; gap:32px; font-size:0.92rem; font-weight:500;}
+  .navlinks a{opacity:0.85; transition:opacity .2s, color .2s; position:relative;}
+  .navlinks a:hover{opacity:1; color:var(--mustard);}
+  .navcta{
+    background:var(--mustard);
+    color:var(--char);
+    font-weight:700;
+    font-size:0.88rem;
+    padding:10px 18px;
+    border-radius:3px;
+    transition:transform .2s, background .2s;
+  }
+  .navcta:hover{background:var(--mustard-soft); transform:translateY(-1px);}
+  .navToggle{display:none; background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:90px 28px 70px;
+    background:
+      radial-gradient(ellipse at 75% 15%, rgba(138,67,38,0.35), transparent 55%),
+      linear-gradient(180deg, var(--char) 0%, #1c120d 100%);
+    overflow:hidden;
+    z-index:1;
+  }
+  .hero-grid{
+    max-width:1160px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr;
+    align-items:center; gap:40px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 4rem);
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--mustard);
+  }
+  .hero p.lede{
+    font-size:1.12rem;
+    color:var(--cream-dim);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:40px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    border-radius:3px;
+    font-weight:700;
+    font-size:0.95rem;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary{background:var(--mustard); color:var(--char);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(227,167,59,0.25);}
+  .btn-ghost{border:1px solid var(--line); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--mustard); color:var(--mustard);}
+  .hero-stats{display:flex; gap:36px; padding-top:28px; border-top:1px solid var(--line);}
+  .hero-stats div{display:flex; flex-direction:column;}
+  .hero-stats .num{font-family:'Fraunces',serif; font-weight:700; font-size:1.8rem; color:var(--mustard);}
+  .hero-stats .lbl{font-size:0.8rem; color:var(--cream-dim); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* signature clay pot */
+  .pot-stage{position:relative; display:flex; align-items:center; justify-content:center;}
+  .steam{transform-origin:bottom center;}
+  .steam path{
+    animation: rise 3.2s ease-in-out infinite;
+  }
+  .steam path:nth-child(2){animation-delay:0.6s;}
+  .steam path:nth-child(3){animation-delay:1.2s;}
+  @keyframes rise{
+    0%{opacity:0; transform:translateY(6px) scaleY(0.9);}
+    30%{opacity:0.7;}
+    70%{opacity:0.5;}
+    100%{opacity:0; transform:translateY(-38px) scaleY(1.15);}
+  }
+  .glow{animation: flicker 2.4s ease-in-out infinite;}
+  @keyframes flicker{
+    0%,100%{opacity:0.55;}
+    50%{opacity:0.9;}
+  }
+  .badge-seal{
+    position:absolute; top:-6px; right:0;
+    width:118px; height:118px;
+    animation: spin 30s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce){
+    .steam path, .glow, .badge-seal{ animation:none !important; }
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in > *{ animation: riseIn .6s ease forwards; }
+  .reveal-stagger.in > *:nth-child(1){animation-delay:.05s;}
+  .reveal-stagger.in > *:nth-child(2){animation-delay:.12s;}
+  .reveal-stagger.in > *:nth-child(3){animation-delay:.19s;}
+  .reveal-stagger.in > *:nth-child(4){animation-delay:.26s;}
+  .reveal-stagger.in > *:nth-child(5){animation-delay:.33s;}
+  .reveal-stagger.in > *:nth-child(6){animation-delay:.40s;}
+  .reveal-stagger.in > *:nth-child(7){animation-delay:.47s;}
+  .reveal-stagger.in > *:nth-child(8){animation-delay:.54s;}
+  .reveal-stagger.in > *:nth-child(9){animation-delay:.61s;}
+  .reveal-stagger > *{opacity:0; transform:translateY(20px);}
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0); } }
+
+  .hero-grid > div:first-child > *{
+    opacity:0; transform:translateY(18px);
+    animation: heroIn .7s ease forwards;
+  }
+  .hero-grid > div:first-child > *:nth-child(1){animation-delay:.05s;}
+  .hero-grid > div:first-child > *:nth-child(2){animation-delay:.15s;}
+  .hero-grid > div:first-child > *:nth-child(3){animation-delay:.30s;}
+  .hero-grid > div:first-child > *:nth-child(4){animation-delay:.45s;}
+  .hero-grid > div:first-child > *:nth-child(5){animation-delay:.60s;}
+  @keyframes heroIn{ to{ opacity:1; transform:translateY(0); } }
+  .pot-stage{opacity:0; animation: potIn 1s ease .3s forwards;}
+  @keyframes potIn{ from{opacity:0; transform:scale(.9);} to{opacity:1; transform:scale(1);} }
+
+  .loc-card, .dish, .quote-card{ transition: border-color .2s, transform .35s ease, box-shadow .35s ease; }
+  .loc-card:hover, .quote-card:hover{ box-shadow:0 14px 30px rgba(0,0,0,0.35); }
+  .dish:hover{ transform:translateY(-4px); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-stagger > *, .hero-grid > div:first-child > *, .pot-stage{
+      animation:none !important; opacity:1 !important; transform:none !important;
+    }
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{position:relative; z-index:1; padding:90px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom:14px;}
+  .section-head p{color:var(--cream-dim); font-size:1.05rem;}
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:#1c120d;}
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+  .about-art{
+    aspect-ratio: 4/5;
+    border-radius:6px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(227,167,59,0.18), transparent 60%),
+      linear-gradient(160deg, #3a2013, #1a0f0a);
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-art svg{width:60%;}
+  .about ol{list-style:none; margin-top:28px; display:flex; flex-direction:column; gap:20px;}
+  .about ol li{
+    display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:center;
+  }
+  .step-icon{
+    width:44px; height:44px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    padding:7px;
+    flex-shrink:0;
+  }
+  .about ol h4{font-size:1.05rem; margin-bottom:4px;}
+  .about ol p{color:var(--cream-dim); font-size:0.95rem; margin:0;}
+  .about ol p strong{color:var(--cream); font-family:'Fraunces',serif; font-weight:700;}
+  .plate-showcase{margin-top:28px; display:flex; align-items:center; gap:18px; padding-top:24px; border-top:1px solid var(--line);}
+  .plate-cap{color:var(--cream-dim); font-size:0.92rem; font-style:italic;}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--char);}
+  .menu-tabs{display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap;}
+  .menu-tab{
+    padding:9px 18px; border:1px solid var(--line); border-radius:30px;
+    font-size:0.85rem; font-weight:600; color:var(--cream-dim);
+    cursor:pointer; transition:all .2s;
+    background:transparent;
+  }
+  .menu-tab.active, .menu-tab:hover{background:var(--mustard); color:var(--char); border-color:var(--mustard);}
+  .menu-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; background:var(--line); border:1px solid var(--line);}
+  .dish{
+    background:var(--char);
+    padding:30px 26px;
+    display:flex; flex-direction:column; gap:10px;
+    transition:background .25s;
+  }
+  .dish:hover{background:#1c120d;}
+  .dish-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .dish h4{font-size:1.12rem;}
+  .price{font-family:'Fraunces',serif; font-weight:700; color:var(--mustard); white-space:nowrap;}
+  .dish p{font-size:0.9rem; color:var(--cream-dim);}
+  .dish .tag{
+    align-self:flex-start;
+    font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--clay-light); border:1px solid rgba(201,122,69,0.4);
+    padding:3px 9px; border-radius:20px; margin-top:2px;
+  }
+  .menu-note{margin-top:28px; font-size:0.88rem; color:var(--cream-dim); font-style:italic;}
+
+  /* ---------- LOCATIONS ---------- */
+  .locations{background:#1c120d;}
+  .loc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .loc-card{
+    border:1px solid var(--line); border-radius:6px; padding:28px;
+    display:flex; flex-direction:column; gap:14px;
+    transition:border-color .2s, transform .2s;
+  }
+  .loc-card:hover{border-color:var(--mustard); transform:translateY(-3px);}
+  .loc-card .pin{color:var(--mustard); font-size:1.3rem;}
+  .loc-card h4{font-size:1.1rem;}
+  .loc-card .hours{font-size:0.85rem; color:var(--clay-light);}
+  .loc-card p{font-size:0.9rem; color:var(--cream-dim);}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .quotes{background:var(--char);}
+  .quote-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .quote-card{
+    background:#1c120d; border:1px solid var(--line); border-radius:6px;
+    padding:28px; display:flex; flex-direction:column; gap:16px;
+  }
+  .stars{color:var(--mustard); font-size:0.95rem; letter-spacing:2px;}
+  .quote-card p{font-size:0.95rem; color:var(--cream-dim); font-style:italic;}
+  .quote-who{font-size:0.85rem; color:var(--clay-light); font-weight:600; font-style:normal;}
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta{
+    background: linear-gradient(160deg, var(--maroon), #4a0f19 70%);
+    border-radius:10px;
+    padding:60px 48px;
+    display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .cta::after{
+    content:"";
+    position:absolute; right:-60px; top:-60px;
+    width:260px; height:260px; border-radius:50%;
+    background:radial-gradient(circle, rgba(227,167,59,0.18), transparent 70%);
+  }
+  .cta h2{font-size:clamp(1.7rem,3vw,2.2rem); margin-bottom:14px;}
+  .cta p{color:var(--cream-dim); margin-bottom:0;}
+  .cta-actions{display:flex; flex-direction:column; gap:14px;}
+  .contact-row{display:flex; align-items:center; gap:12px; font-size:1rem;}
+  .contact-row .ico{
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(245,234,217,0.1);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:48px 0 30px; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px;}
+  .foot-brand{font-family:'Fraunces',serif; font-weight:700; font-size:1.3rem;}
+  .foot-note{font-size:0.85rem; color:var(--cream-dim); margin-top:6px; max-width:340px;}
+  .foot-links{display:flex; gap:28px; font-size:0.88rem; color:var(--cream-dim);}
+  .foot-links a:hover{color:var(--mustard);}
+  .foot-bottom{margin-top:34px; padding-top:22px; border-top:1px solid var(--line); font-size:0.8rem; color:var(--cream-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px){
+    .navlinks{display:none;}
+    .navToggle{display:block;}
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .pot-stage{order:-1; margin-bottom:20px; width:70%;}
+    .about-grid{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;}
+    .loc-grid{grid-template-columns:1fr;}
+    .quote-strip{grid-template-columns:1fr;}
+    .cta{grid-template-columns:1fr; padding:40px 26px;}
+    .hero-stats{flex-wrap:wrap; row-gap:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap" style="padding-left:0; padding-right:0;">
+    <div class="logo">
+      <svg class="pot" viewBox="0 0 64 64" fill="none"><path d="M20 26c0-6 5-11 12-11s12 5 12 11" stroke="#e3a73b" stroke-width="3" stroke-linecap="round"/><path d="M14 30h36l-4 22a6 6 0 01-6 5H24a6 6 0 01-6-5l-4-22z" fill="#8a4326" stroke="#e3a73b" stroke-width="2"/><ellipse cx="32" cy="30" rx="18" ry="4" fill="#c97a45"/></svg>
+      KOOZI HALEEM
+    </div>
+    <nav class="navlinks">
+      <a href="#about">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#locations">Locations</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a class="navcta" href="#order">Order Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">est. Lakshmi Chowk, Lahore</span>
+      <h1>Fired in clay.<br>Simmered for <em>ten hours.</em><br>Gone in ten minutes.</h1>
+      <p class="lede">Thick, slow-cooked haleem across Lahore for decades — same lentils, same low flame, same recipe.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">See the Menu</a>
+        <a href="#locations" class="btn btn-ghost">Find Your Branch</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="num">10 hrs</span><span class="lbl">Slow-cooked daily</span></div>
+        <div><span class="num">6+</span><span class="lbl">Branches in Lahore</span></div>
+        <div><span class="num">30+ yrs</span><span class="lbl">Since Mohar Din's kitchen</span></div>
+      </div>
+    </div>
+
+    <div class="pot-stage">
+      <svg viewBox="0 0 320 380" width="320">
+        <ellipse class="glow" cx="160" cy="330" rx="90" ry="16" fill="#e3a73b" opacity="0.35"/>
+        <g class="steam" stroke="#f5ead9" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6">
+          <path d="M120 150 C110 130, 130 120, 120 100 C110 80, 130 70, 122 50"/>
+          <path d="M160 150 C150 130, 170 120, 160 100 C150 80, 170 70, 162 50"/>
+          <path d="M200 150 C190 130, 210 120, 200 100 C190 80, 210 70, 202 50"/>
+        </g>
+        <path d="M110 150c0-30 22-52 50-52s50 22 50 52" stroke="#e3a73b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M70 165h180l-18 130a26 26 0 01-26 23H114a26 26 0 01-26-23L70 165z" fill="#8a4326" stroke="#e3a73b" stroke-width="3"/>
+        <path d="M70 165h180l-6 40c-28 12-62 18-84 18s-56-6-84-18l-6-40z" fill="#6a3018" opacity="0.6"/>
+        <ellipse cx="160" cy="165" rx="90" ry="16" fill="#c97a45" stroke="#e3a73b" stroke-width="2"/>
+        <path d="M64 175c-14 4-14 22 0 26" stroke="#e3a73b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M256 175c14 4 14 22 0 26" stroke="#e3a73b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <svg class="badge-seal" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#e3a73b" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="#e3a73b" stroke-width="1"/>
+        <path id="circlePath" d="M60,60 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" fill="none"/>
+        <text font-family="Fraunces, serif" font-size="9.5" fill="#e3a73b" letter-spacing="2">
+          <textPath href="#circlePath" startOffset="0%">ASLI KOOZI HALEEM • LAHORE •</textPath>
+        </text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid reveal">
+    <div class="about-art">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="90" stroke="#e3a73b" stroke-width="1" stroke-dasharray="2 6"/>
+        <path d="M70 90c0-18 14-32 30-32s30 14 30 32" stroke="#c97a45" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M50 100h100l-10 66a16 16 0 01-16 14H76a16 16 0 01-16-14l-10-66z" fill="#8a4326" stroke="#e3a73b" stroke-width="2"/>
+        <ellipse cx="100" cy="100" rx="50" ry="10" fill="#c97a45"/>
+        <!-- woven texture wrap -->
+        <g stroke="#e3a73b" stroke-width="1.3" opacity="0.65" stroke-linecap="round">
+          <path d="M53 112c8 4 16-4 24 0s16-4 24 0 16-4 24 0"/>
+          <path d="M55 126c8 4 16-4 24 0s16-4 24 0 15-4 22 0"/>
+          <path d="M58 140c7 4 14-4 21 0s14-4 21 0 13-4 19 0"/>
+          <path d="M61 152c6 3 12-3 18 0s12-3 18 0 11-3 16 0"/>
+          <path d="M56 112v40M64 111v42M72 110v44M80 109v46M88 108v48M96 108v48M104 108v48M112 109v46M120 110v44M128 111v42M136 112v40" opacity="0.4"/>
+        </g>
+        <!-- rope tie at neck -->
+        <path d="M68 92c10 6 22 8 32 8s22-2 32-8" stroke="#6e1423" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Why "Koozi"?</span>
+      <h2>A koozi is a clay pot.<br>That's the whole secret.</h2>
+      <p style="color:var(--cream-dim); max-width:520px; font-size:1.02rem;">Wheat, lentils and meat, slow-cooked in clay before dawn — no shortcuts, no pressure cookers.</p>
+      <ol>
+        <li>
+          <svg class="step-icon" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="15" rx="12" ry="4" stroke="#e3a73b" stroke-width="1.6"/><path d="M8 15l3 14a3 3 0 003 2.5h12a3 3 0 003-2.5l3-14" stroke="#e3a73b" stroke-width="1.6"/><path d="M13 18c2 1.5 4 1.5 7 0s5-1.5 7 0" stroke="#c97a45" stroke-width="1.4"/></svg>
+          <p><strong>Soak overnight</strong> — wheat and three lentils, soaked the evening before.</p>
+        </li>
+        <li>
+          <svg class="step-icon" viewBox="0 0 40 40" fill="none"><path d="M12 26h16l-2 8a3 3 0 01-3 2.5h-6a3 3 0 01-3-2.5l-2-8z" fill="#8a4326" stroke="#e3a73b" stroke-width="1.6"/><ellipse cx="20" cy="26" rx="8" ry="2.5" fill="#c97a45"/><path d="M20 8c-3 4 2 5-1 9" stroke="#e3a73b" stroke-width="1.6" stroke-linecap="round"/><path d="M15 12c-2 3 1.5 4-0.5 7" stroke="#e3a73b" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/></svg>
+          <p><strong>Slow-fire the pot</strong> — simmered in the koozi up to ten hours on coal heat.</p>
+        </li>
+        <li>
+          <svg class="step-icon" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="30" rx="13" ry="4" stroke="#e3a73b" stroke-width="1.6"/><path d="M22 8c2 2 2 5 0 7-3 3-6 6-2 10" stroke="#e3a73b" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M22 8c1-2 4-2 4 0s-2 3-3 2" stroke="#c97a45" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <p><strong>Hand-beat to a shred</strong> — churned by hand until silky and fine-shredded.</p>
+        </li>
+        <li>
+          <svg class="step-icon" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="24" rx="14" ry="7" stroke="#e3a73b" stroke-width="1.6"/><ellipse cx="20" cy="22" rx="9" ry="4" fill="#c97a45" opacity="0.5"/><circle cx="13" cy="18" r="1.6" fill="#e3a73b"/><circle cx="27" cy="17" r="1.6" fill="#e3a73b"/><circle cx="20" cy="14" r="1.6" fill="#e3a73b"/></svg>
+          <p><strong>Finish it your way</strong> — topped table-side with onion, ginger, chili and lemon.</p>
+        </li>
+      </ol>
+      <div class="plate-showcase">
+        <svg viewBox="0 0 220 160" width="200">
+          <ellipse cx="110" cy="130" rx="95" ry="16" fill="#241611"/>
+          <ellipse cx="110" cy="80" rx="95" ry="34" fill="#e8dcc3" stroke="#c97a45" stroke-width="2"/>
+          <ellipse cx="110" cy="76" rx="72" ry="24" fill="#8a4326"/>
+          <ellipse cx="110" cy="72" rx="58" ry="16" fill="#a5552c"/>
+          <path d="M70 66c6-4 10 2 16-2s10 3 16-1 10 2 16-2 10 3 16-1" stroke="#c97a45" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <g stroke-width="1.6" stroke-linecap="round">
+            <path d="M78 60l6 6M84 60l-6 6" stroke="#e3a73b"/>
+            <path d="M132 58l6 6M138 58l-6 6" stroke="#e3a73b"/>
+            <circle cx="110" cy="56" r="3" fill="#6e1423" stroke="#e3a73b"/>
+            <circle cx="98" cy="62" r="2.4" fill="#6e1423" stroke="#e3a73b"/>
+          </g>
+          <path d="M150 70c8-2 14 4 12 10" stroke="#e3a73b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <p class="plate-cap">Served hot — garnished table-side, ready to eat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Menu</span>
+      <h2>Haleem first. Everything else in support.</h2>
+      <p>Priced for a daily meal, not a special occasion.</p>
+    </div>
+    <div class="menu-grid reveal-stagger">
+      <div class="dish">
+        <div class="dish-top"><h4>Chicken Haleem</h4><span class="price">Rs 220</span></div>
+        <span class="tag">Bestseller</span>
+        <p>Ten-hour slow cook, hand-shredded.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Beef Haleem</h4><span class="price">Rs 240</span></div>
+        <span class="tag">House Favourite</span>
+        <p>Richer, darker, deeper spice.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Half Plate</h4><span class="price">Rs 150</span></div>
+        <span class="tag">Single Serve</span>
+        <p>Lighter portion, full flavour.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Roghni Naan</h4><span class="price">Rs 40</span></div>
+        <span class="tag">Fresh Tandoor</span>
+        <p>Baked to order, ghee-brushed.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Kalonji Naan</h4><span class="price">Rs 40</span></div>
+        <span class="tag">Fresh Tandoor</span>
+        <p>Nigella-seed topped, extra crisp.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Chana</h4><span class="price">Rs 180</span></div>
+        <span class="tag">Sides</span>
+        <p>Slow-simmered, tempered chickpeas.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Garnish Bar</h4><span class="price">Free</span></div>
+        <span class="tag">Included</span>
+        <p>Onion, ginger, chili, coriander, lemon.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Family Deg</h4><span class="price">Rs 1,400</span></div>
+        <span class="tag">Feeds 6–8</span>
+        <p>Full pot to-go with naan and garnish.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-top"><h4>Doodh Patti Chai</h4><span class="price">Rs 60</span></div>
+        <span class="tag">To Finish</span>
+        <p>Strong, milky, traditional finish.</p>
+      </div>
+    </div>
+    <p class="menu-note">Prices vary by branch. Delivery via foodpanda.</p>
+  </div>
+</section>
+
+<section class="locations" id="locations">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Find Us</span>
+      <h2>Six kitchens, one recipe.</h2>
+      <p>Every branch fires its own koozi each morning.</p>
+    </div>
+    <div class="loc-grid reveal-stagger">
+      <div class="loc-card">
+        <span class="pin">📍</span>
+        <h4>Lakshmi Chowk</h4>
+        <p>The original stall.</p>
+        <span class="hours">7:00 AM – 12:00 AM</span>
+      </div>
+      <div class="loc-card">
+        <span class="pin">📍</span>
+        <h4>Civil Secretariat</h4>
+        <p>Lunchtime spot near Amir Hotel.</p>
+        <span class="hours">8:00 AM – 11:00 PM</span>
+      </div>
+      <div class="loc-card">
+        <span class="pin">📍</span>
+        <h4>Samanabad</h4>
+        <p>Neighbourhood dine-in branch.</p>
+        <span class="hours">8:00 AM – 11:00 PM</span>
+      </div>
+      <div class="loc-card">
+        <span class="pin">📍</span>
+        <h4>Shah Alam Market</h4>
+        <p>Market lanes, takeaway only.</p>
+        <span class="hours">9:00 AM – 10:00 PM</span>
+      </div>
+      <div class="loc-card">
+        <span class="pin">📍</span>
+        <h4>Gulberg</h4>
+        <p>Air-conditioned dine-in.</p>
+        <span class="hours">11:00 AM – 12:00 AM</span>
+      </div>
+      <div class="loc-card">
+        <span class="pin">📍</span>
+        <h4>Model Town Link Road</h4>
+        <p>Newest branch, drive-through friendly.</p>
+        <span class="hours">10:00 AM – 11:00 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What Lahore Says</span>
+      <h2>Regulars do most of our marketing.</h2>
+    </div>
+    <div class="quote-strip reveal-stagger">
+      <div class="quote-card">
+        <span class="stars">★★★★★</span>
+        <p>Thick, smooth, never watery — even at 9pm.</p>
+        <span class="quote-who">— Regular, Civil Secretariat branch</span>
+      </div>
+      <div class="quote-card">
+        <span class="stars">★★★★☆</span>
+        <p>Good portion, and the naan comes out hot.</p>
+        <span class="quote-who">— Delivery customer, Gulberg</span>
+      </div>
+      <div class="quote-card">
+        <span class="stars">★★★★★</span>
+        <p>Still tastes like it did fifteen years ago.</p>
+        <span class="quote-who">— Long-time customer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--mustard-soft);">Order or Reserve</span>
+        <h2>Hot haleem, no matter where you are in Lahore.</h2>
+        <p>Pickup, table booking, or delivery via foodpanda.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="contact-row" href="tel:+924235123456">
+          <span class="ico">📞</span> +92 42 3512 3456
+        </a>
+        <a class="contact-row" href="https://wa.me/923001234567" target="_blank">
+          <span class="ico">💬</span> WhatsApp Orders
+        </a>
+        <a class="contact-row" href="https://www.foodpanda.pk" target="_blank">
+          <span class="ico">🛵</span> Order on foodpanda
+        </a>
+        <a class="contact-row" href="https://maps.app.goo.gl/kZQS32h6oV4gbrmUA" target="_blank">
+          <span class="ico">🗺️</span> Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">KOOZI HALEEM</div>
+        <p class="foot-note">Slow-fired Lahori haleem, served fresh from the clay pot.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#locations">Locations</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Koozi Haleem, Lahore.</span>
+      <span>Independently built — not an official brand page.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
